@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVO LSPD - GRAND THEFT AUTO V</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+        :root {
+            --lspd-blue: #003366;
+            --gta-yellow: #fcaf17;
+            --gta-red: #ff3131;
+            --terminal-green: rgb(255, 166, 0);
+            --bg-dark: #050505;
+            --folder-bg: #101010;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        /* --- EFECTOS CRT --- */
+        body::before {
+            content: " "; display: block; position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+            z-index: 100; pointer-events: none; background-size: 100% 2px, 3px 100%;
+        }
+
+        header {
+            background-color: rgba(0,0,0,0.9); padding: 40px 20px;
+            border-bottom: 2px solid var(--lspd-blue); text-align: center;
+        }
+
+        .gta-logo {
+            width: 320px; filter: drop-shadow(0 0 10px var(--gta-yellow));
+            animation: flicker 5s infinite;
+        }
+
+        /* --- RESUMEN DE INTELIGENCIA (TRATA DEL JUEGO) --- */
+        .intel-summary {
+            max-width: 1100px; margin: 30px auto; padding: 30px;
+            background: rgba(15, 15, 15, 0.9); border: 1px solid #333;
+            border-left: 10px solid var(--terminal-green);
+        }
+
+        .intel-summary h2 { color: var(--terminal-green); margin-top: 0; font-size: 1.2rem; }
+        .intel-summary p { line-height: 1.6; color: #ccc; font-size: 0.95rem; }
+
+        /* --- FECHAS DE LANZAMIENTO --- */
+        .launch-timeline {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            max-width: 1100px; margin: 0 auto 40px; gap: 15px;
+        }
+
+        .date-badge {
+            background: #1a1a1a; padding: 15px; border: 1px solid var(--lspd-blue);
+            text-align: center; flex: 1; min-width: 200px;
+        }
+
+        .date-badge span { display: block; font-size: 0.7rem; color: var(--lspd-blue); font-weight: bold; }
+        .date-badge b { color: var(--gta-yellow); font-size: 1.1rem; }
+
+        /* --- SECCIÓN DE PRECIOS --- */
+        .price-grid {
+            display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 50px;
+        }
+
+        .price-box {
+            border: 1px solid var(--terminal-green); padding: 20px; text-align: center;
+            background: #000; width: 220px; transition: 0.3s;
+        }
+
+        .price-box:hover { box-shadow: 0 0 20px var(--terminal-green); transform: translateY(-5px); }
+        .price-box h4 { margin: 0; font-size: 0.8rem; color: #888; }
+        .price-box .price { font-size: 1.8rem; margin: 10px 0; color: #fff; }
+
+        .buy-btn {
+            background: var(--terminal-green); color: #000; border: none;
+            padding: 10px 15px; width: 100%; font-family: 'Courier Prime';
+            font-weight: bold; cursor: pointer; text-transform: uppercase;
+        }
+
+        /* --- DOSSIERS PERSONAJES --- */
+        .dossier-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px; padding: 20px 40px; max-width: 1300px; margin: 0 auto;
+        }
+
+        .folder {
+            background: var(--folder-bg); border-left: 6px solid var(--lspd-blue);
+            padding: 20px; position: relative; box-shadow: 10px 10px 0px #000;
+        }
+
+        .folder img { width: 100%; height: 250px; object-fit: cover; border: 1px solid #222; filter: contrast(1.2); }
+        .stat-bar { height: 5px; background: #222; margin: 10px 0; overflow: hidden; }
+        .stat-fill { height: 100%; background: var(--gta-yellow); }
+
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            92% { opacity: 1; }
+            93% { opacity: 0.8; }
+            94% { opacity: 1; }
+        }
+
+        footer { text-align: center; padding: 60px; color: #444; font-size: 0.7rem; border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="data:image/png;base64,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" class="gta-logo" alt="GTA V">
+        <p style="color: var(--gta-yellow);">>> ACCESO NIVEL 5: ARCHIVO DESCLASIFICADO DE LOS SANTOS</p>
+    </header>
+
+    <div class="launch-timeline">
+        <div class="date-badge"><span>LANZAMIENTO ORIGINAL</span><b>17 SEPT 2013</b></div>
+        <div class="date-badge"><span>VERSIÓN PC</span><b>14 ABRIL 2015</b></div>
+        <div class="date-badge"><span>EXPANDED & ENHANCED</span><b>15 MARZO 2022</b></div>
+    </div>
+
+    <section class="intel-summary">
+        <h2>>> INFORME DE MISIÓN: ¿DE QUÉ TRATA?</h2>
+        <p>
+            Situado en la metrópolis de <b>Los Santos</b> y los alrededores del condado de <b>Blaine</b>, Grand Theft Auto V narra la historia de tres criminales cuyas vidas se entrelazan en una serie de atracos peligrosos. El sistema de juego permite el intercambio dinámico entre los tres protagonistas mientras planean y ejecutan robos a gran escala, desde joyerías hasta bancos estatales.
+            <br><br>
+            El objetivo: sobrevivir en una ciudad al borde del colapso, enfrentándose a fuerzas policiales corruptas, carteles rivales y el propio caos interno de sus ambiciones personales.
+        </p>
+    </section>
+
+    <div class="price-grid">
+        <div class="price-box">
+            <h4>EDICIÓN PREMIUM (PC)</h4>
+            <div class="price">14.99€</div>
+            <button class="buy-btn">DESCARGAR</button>
+        </div>
+        <div class="price-box" style="border-color: var(--gta-yellow);">
+            <h4>NEXT-GEN (PS5/XSX)</h4>
+            <div class="price">39.99€</div>
+            <button class="buy-btn" style="background: var(--gta-yellow);">COMPRAR</button>
+        </div>
+    </div>
+
+    <main class="dossier-grid">
+        <div class="folder">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZU65hXNYfeeMWs9iFeIcGciokFy-YOhR7Fw&s">
+            <h3>MICHAEL DE SANTA</h3>
+            <div style="font-size: 0.8rem; color: #0f0;">
+                > <b>HABILIDAD:</b> TIEMPO DE REACCIÓN<br>
+                <div class="stat-bar"><div class="stat-fill" style="width: 80%;"></div></div>
+                Ex-ladrón de bancos. Vive bajo protección de testigos, pero el pasado lo ha alcanzado. Es el cerebro del grupo.
+            </div>
+        </div>
+
+        <div class="folder">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-aZ6maeWxvG9PLn1K0-kvOwwT2YglPKBjxw&s">
+            <h3>FRANKLIN CLINTON</h3>
+            <div style="font-size: 0.8rem; color: #0f0;">
+                > <b>HABILIDAD:</b> CONDUCCIÓN EXTREMA<br>
+                <div class="stat-bar"><div class="stat-fill" style="width: 95%;"></div></div>
+                Un joven estafador que busca una salida del gueto. Experto en escapes a alta velocidad y recuperación de vehículos.
+            </div>
+        </div>
+
+        <div class="folder" style="border-left-color: var(--gta-red);">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBpIqMFbqLtTdWiHWRoyqun8ZKwhEF7i8W_g&s">
+            <h3>TREVOR PHILIPS</h3>
+            <div style="font-size: 0.8rem; color: #ff3131;">
+                > <span class="blink">!</span> <b>ESTADO:</b> PSICÓTICO DETECTADO<br>
+                <div class="stat-bar"><div class="stat-fill" style="width: 70%; background: var(--gta-red);"></div></div>
+                Un maníaco violento que vive en el desierto. Su furia es tan peligrosa para sus enemigos como para sus aliados.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        DATOS GENERADOS EL 29 MARZO 2026 | ROCKSTAR GAMES - LSPD NETWORK <br>
+        PROHIBIDO EL ACCESO NO AUTORIZADO
+    </footer>
+
+</body>
+</html>

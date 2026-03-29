@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPD - CRITICAL ASSET ARCHIVE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --lspd-blue: #004d99;
+            --gta-yellow: #ffcc00;
+            --gta-red: #ff003c;
+            --terminal-green: #00ff41;
+            --bg-dark: #050505;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* --- EFECTO CRUCIAL: OVERLAY DE TV VIEJA --- */
+        .crt-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999; pointer-events: none; background-size: 100% 2px, 3px 100%;
+        }
+
+        /* --- RADAR LSPD (ANIMACIÓN CIRCULAR) --- */
+        .radar-box {
+            position: fixed; bottom: 20px; right: 20px; width: 100px; height: 100px;
+            border: 2px solid var(--terminal-green); border-radius: 50%; opacity: 0.5;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.1) 0%, transparent 70%);
+        }
+        .radar-box::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-top: 2px solid var(--terminal-green); border-radius: 50%;
+            animation: rotateRadar 4s linear infinite;
+        }
+
+        @keyframes rotateRadar { to { transform: rotate(360deg); } }
+
+        /* --- EFECTO GLITCH EN IMÁGENES --- */
+        .glitch-img-container { position: relative; overflow: hidden; background: #000; }
+        .glitch-img-container img { transition: 0.3s; }
+        .glitch-img-container:hover img {
+            opacity: 0.8;
+            filter: hue-rotate(90deg) contrast(150%);
+            animation: shake 0.2s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px); }
+            20% { transform: translate(-2px, 0); }
+            40% { transform: translate(2px, -1px); }
+            60% { transform: translate(-1px, 2px); }
+            100% { transform: translate(1px, -1px); }
+        }
+
+        /* --- CARD ESTILO EXPEDIENTE --- */
+        .case-file {
+            background: #111; border: 1px solid #333; position: relative;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); border-top: 5px solid var(--lspd-blue);
+            transition: all 0.3s;
+        }
+        .case-file:hover { border-top-color: var(--gta-yellow); transform: scale(1.02); }
+        .case-file::before {
+            content: "TOP SECRET"; position: absolute; top: 10px; right: -25px;
+            background: var(--gta-red); color: white; padding: 2px 30px;
+            transform: rotate(45deg); font-size: 0.6rem; font-weight: bold;
+        }
+
+        /* --- BOTONES NEÓN --- */
+        .btn-neon {
+            background: transparent; color: var(--terminal-green);
+            border: 1px solid var(--terminal-green); border-radius: 0;
+            font-family: 'Orbitron', sans-serif; letter-spacing: 2px;
+            position: relative; transition: 0.4s; overflow: hidden;
+        }
+        .btn-neon:hover {
+            background: var(--terminal-green); color: #000;
+            box-shadow: 0 0 20px var(--terminal-green);
+        }
+
+        /* --- BARRA DE PROGRESO ANIMADA --- */
+        .progress { height: 4px; background: #222; border-radius: 0; overflow: visible; }
+        .progress-bar-animated {
+            background: var(--gta-yellow);
+            position: relative;
+        }
+        .progress-bar-animated::after {
+            content: ""; position: absolute; right: 0; top: -5px;
+            width: 10px; height: 14px; background: #fff; box-shadow: 0 0 10px #fff;
+        }
+
+        /* --- TEXTO ESCRIBIÉNDOSE --- */
+        .typing-text {
+            border-right: 2px solid var(--terminal-green);
+            white-space: nowrap; overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--terminal-green); } }
+
+    </style>
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div class="radar-box"></div>
+
+    <header class="container py-5 text-center">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-start small">
+                <span class="text-danger">● RECORDING</span><br>
+                <span>SENS-OR: ACTIVE</span><br>
+                <span>LOC: LOS SANTOS, SA</span>
+            </div>
+            <div class="col-md-4">
+                <img src="data:image/png;base64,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" 
+                     class="img-fluid" style="max-height: 120px; filter: invert(1) drop-shadow(0 0 10px white);" alt="GTA V">
+            </div>
+            <div class="col-md-4 text-end text-success">
+                <span class="typing-text d-inline-block">AUTH_TOKEN: ████████████</span><br>
+                <span class="small">v2.6.0-STABLE</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container pb-5">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="alert alert-danger bg-transparent border-danger text-danger text-center rounded-0 glitch-text" style="border-width: 2px;">
+                    <h2 class="h6 mb-0 fw-bold">!! ADVERTENCIA: SUJETO TREVOR PHILIPS IDENTIFICADO EN EL ÁREA !!</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="case-file p-0">
+                    <div class="glitch-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZU65hXNYfeeMWs9iFeIcGciokFy-YOhR7Fw&s" class="w-100" style="height:350px; object-fit:cover;">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="h5 text-uppercase fw-bold text-info">Michael De Santa</h3>
+                        <p class="small text-secondary mb-3">ALIAS: "EL CEREBRO"</p>
+                        <div class="progress mb-2"><div class="progress-bar-animated" style="width: 85%"></div></div>
+                        <div class="d-flex justify-content-between small text-info mb-4">
+                            <span>REACCIÓN</span><span>85%</span>
+                        </div>
+                        <button class="btn btn-neon w-100 btn-sm">VER ANTECEDENTES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="case-file p-0">
+                    <div class="glitch-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-aZ6maeWxvG9PLn1K0-kvOwwT2YglPKBjxw&s" class="w-100" style="height:350px; object-fit:cover;">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="h5 text-uppercase fw-bold text-success">Franklin Clinton</h3>
+                        <p class="small text-secondary mb-3">ALIAS: "EL PILOTO"</p>
+                        <div class="progress mb-2"><div class="progress-bar-animated" style="width: 95%"></div></div>
+                        <div class="d-flex justify-content-between small text-success mb-4">
+                            <span>CONDUCCIÓN</span><span>95%</span>
+                        </div>
+                        <button class="btn btn-neon w-100 btn-sm" style="border-color: var(--terminal-green); color: var(--terminal-green);">ANALIZAR RUTA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <div class="case-file p-0" style="border-top-color: var(--gta-red);">
+                    <div class="glitch-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBpIqMFbqLtTdWiHWRoyqun8ZKwhEF7i8W_g&s" class="w-100" style="height:350px; object-fit:cover;">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="h5 text-uppercase fw-bold text-danger">Trevor Philips</h3>
+                        <p class="small text-secondary mb-3">ALIAS: "PSICÓPATA"</p>
+                        <div class="progress mb-2"><div class="progress-bar-animated bg-danger" style="width: 100%"></div></div>
+                        <div class="d-flex justify-content-between small text-danger mb-4">
+                            <span>LETALIDAD</span><span>ERR_MAX</span>
+                        </div>
+                        <button class="btn btn-neon w-100 btn-sm text-danger border-danger">DESPLEGAR SWAT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-10 mx-auto text-center p-5 border border-secondary" style="background: rgba(0,0,0,0.8);">
+                <h4 class="text-warning mb-4 fw-bold">DESCARGAR ARCHIVOS DE LA MISIÓN</h4>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 border border-dark">
+                            <span class="d-block small text-secondary">V-PREMIUM (PC)</span>
+                            <h2 class="fw-bold">14.99€</h2>
+                            <a href="#" class="btn btn-neon btn-sm px-4">INICIAR TRANSFERENCIA</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 border border-dark">
+                            <span class="d-block small text-secondary">E&E VERSION (GEN9)</span>
+                            <h2 class="fw-bold text-warning">39.99€</h2>
+                            <a href="#" class="btn btn-neon btn-sm px-4" style="border-color: var(--gta-yellow); color: var(--gta-yellow);">RESERVAR SERVIDOR</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 small opacity-50">
+        SYSTEM_ID: LSPD_INTERNAL_0290326 // TODOS LOS DERECHOS RESERVADOS ROCKSTAR GAMES
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
